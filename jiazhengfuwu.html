@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园家政服务 - 便捷你的校园生活</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+
+        /* 导航栏样式 */
+        nav {
+            background-color: #2c3e50;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #3498db;
+        }
+
+        /* 响应式导航 */
+        .menu-toggle {
+            display: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* 英雄区样式 */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1505847614015-19b1eb1de2d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 5%;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+
+        .btn {
+            background-color: #3498db;
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        /* 服务介绍区域 */
+        .services {
+            padding: 5rem 5%;
+            background-color: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        /* 价格表区域 */
+        .pricing {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .pricing-table th, .pricing-table td {
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .pricing-table th {
+            background-color: #2c3e50;
+            color: white;
+        }
+
+        .pricing-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        /* 预约表单区域 */
+        .booking {
+            padding: 5rem 5%;
+            background-color: #3498db;
+            color: white;
+        }
+
+        .booking-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .booking-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 0.8rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            grid-column: 1 / -1;
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #1a252f;
+        }
+
+        /* 联系我们区域 */
+        .contact {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: #3498db;
+        }
+
+        /* 页脚样式 */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 2rem 5%;
+            text-align: center;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: #2c3e50;
+                flex-direction: column;
+                padding: 1rem 5%;
+                display: none;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 1rem 0;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* 提示框样式 */
+        .alert {
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 5px;
+            display: none;
+            text-align: center;
+        }
+
+        .success {
+            background-color: #2ecc71;
+            color: white;
+            display: block;
+        }
+    </style>
+    <!-- 引入图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">校园家政服务</a>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#services">服务项目</a></li>
+                <li><a href="#pricing">价格表</a></li>
+                <li><a href="#booking">预约服务</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 英雄区 -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>校园家政服务</h1>
+            <p>专业、便捷、实惠的校园家政服务，让你的大学生活更轻松！覆盖宿舍清洁、衣物清洗、书桌整理等全方位家政服务。</p>
+            <a href="#booking" class="btn">立即预约</a>
+        </div>
+    </section>
+
+    <!-- 服务介绍 -->
+    <section id="services" class="services">
+        <h2 class="section-title">我们的服务</h2>
+        <div class="services-container">
+            <div class="service-card">
+                <i class="fas fa-broom"></i>
+                <h3>宿舍清洁</h3>
+                <p>全面清洁宿舍地面、桌面、门窗、卫生间，去除灰尘和异味，打造干净整洁的居住环境。</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-tshirt"></i>
+                <h3>衣物清洗</h3>
+                <p>专业清洗、烘干、折叠各类衣物，包括外套、毛衣、床单被罩等，支持上门取送。</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-table"></i>
+                <h3>书桌整理</h3>
+                <p>整理书桌、书架、储物柜，分类收纳书籍、文具、生活用品，让学习空间更有序。</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-tv"></i>
+                <h3>家电清洁</h3>
+                <p>清洁电脑、空调、风扇、洗衣机等常用家电，去除灰尘和污垢，延长家电使用寿命。</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-trash"></i>
+                <h3>垃圾清理</h3>
+                <p>清理宿舍各类垃圾，分类处理可回收物，保持宿舍周边环境清洁。</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-cogs"></i>
+                <h3>定制服务</h3>
+                <p>根据你的个性化需求，定制专属家政服务方案，满足不同场景的清洁整理需求。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 价格表 -->
+    <section id="pricing" class="pricing">
+        <h2 class="section-title">服务价格</h2>
+        <table class="pricing-table">
+            <thead>
+                <tr>
+                    <th>服务类型</th>
+                    <th>服务内容</th>
+                    <th>价格（元）</th>
+                    <th>备注</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>宿舍基础清洁</td>
+                    <td>地面、桌面、门窗清洁</td>
+                    <td>30/间</td>
+                    <td>4人宿舍标准</td>
+                </tr>
+                <tr>
+                    <td>宿舍深度清洁</td>
+                    <td>基础清洁+卫生间+阳台</td>
+                    <td>50/间</td>
+                    <td>4人宿舍标准</td>
+                </tr>
+                <tr>
+                    <td>衣物清洗</td>
+                    <td>普通衣物（5件以内）</td>
+                    <td>15/次</td>
+                    <td>超出按2元/件计费</td>
+                </tr>
+                <tr>
+                    <td>书桌整理</td>
+                    <td>单人书桌+书架整理</td>
+                    <td>20/位</td>
+                    <td>含分类收纳</td>
+                </tr>
+                <tr>
+                    <td>空调清洁</td>
+                    <td>内机拆洗+滤网清洁</td>
+                    <td>40/台</td>
+                    <td>含消毒处理</td>
+                </tr>
+                <tr>
+                    <td>包月套餐</td>
+                    <td>每周2次基础清洁</td>
+                    <td>180/月</td>
+                    <td>4人宿舍特惠</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- 预约表单 -->
+    <section id="booking" class="booking">
+        <div class="booking-container">
+            <h2 class="section-title">预约服务</h2>
+            <form id="bookingForm" class="booking-form">
+                <div class="form-group">
+                    <label for="name">姓名</label>
+                    <input type="text" id="name" name="name" required placeholder="请输入你的姓名">
+                </div>
+                <div class="form-group">
+                    <label for="studentId">学号</label>
+                    <input type="text" id="studentId" name="studentId" required placeholder="请输入你的学号">
+                </div>
+                <div class="form-group">
+                    <label for="dorm">宿舍号</label>
+                    <input type="text" id="dorm" name="dorm" required placeholder="如：1号楼302室">
+                </div>
+                <div class="form-group">
+                    <label for="serviceType">服务类型</label>
+                    <select id="serviceType" name="serviceType" required>
+                        <option value="">请选择服务类型</option>
+                        <option value="宿舍基础清洁">宿舍基础清洁</option>
+                        <option value="宿舍深度清洁">宿舍深度清洁</option>
+                        <option value="衣物清洗">衣物清洗</option>
+                        <option value="书桌整理">书桌整理</option>
+                        <option value="空调清洁">空调清洁</option>
+                        <option value="定制服务">定制服务</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="date">服务日期</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="time">服务时段</label>
+                    <select id="time" name="time" required>
+                        <option value="">请选择服务时段</option>
+                        <option value="09:00-11:00">09:00-11:00</option>
+                        <option value="13:00-15:00">13:00-15:00</option>
+                        <option value="15:00-17:00">15:00-17:00</option>
+                        <option value="18:00-20:00">18:00-20:00</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="phone">联系电话</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="请输入你的手机号">
+                </div>
+                <div class="form-group">
+                    <label for="note">备注信息</label>
+                    <textarea id="note" name="note" placeholder="请输入特殊要求或其他说明"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">提交预约</button>
+                <div id="alertBox" class="alert"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">联系我们</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h3>联系电话</h3>
+                        <p>19568702972（工作日 8:00-22:00）</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-wechat"></i>
+                    <div>
+                        <h3>微信客服</h3>
+                        <p>瑜夏</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h3>服务地址</h3>
+                        <p>北京石油化工大学院内服务中心</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h3>服务时间</h3>
+                        <p>周一至周日 8:00-22:00（节假日不休）</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-map">
+                <!-- 可替换为实际校园地图 -->
+                <img src="https://images.unsplash.com/photo-1523595857-fe9ee689f76f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                     alt="校园地图" style="width:100%; border-radius:10px; box-shadow:0 3px 10px rgba(0,0,0,0.1);">
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>&copy; 2026 校园家政服务 版权所有 | 服务热线：138-XXXX-XXXX</p>
+    </footer>
+
+    <script>
+        // 移动端导航切换
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                // 关闭移动端导航
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // 表单提交处理
+        const bookingForm = document.getElementById('bookingForm');
+        const alertBox = document.getElementById('alertBox');
+
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 简单的表单验证（HTML5验证已做基础验证，这里增加手机号验证）
+            const phone = document.getElementById('phone').value;
+            const phoneRegex = /^1[3-9]\d{9}$/;
+            
+            if (!phoneRegex.test(phone)) {
+                alertBox.textContent = '请输入有效的手机号码！';
+                alertBox.className = 'alert';
+                alertBox.style.display = 'block';
+                alertBox.style.backgroundColor = '#e74c3c';
+                return;
+            }
+
+            // 模拟表单提交
+            alertBox.textContent = '预约提交成功！我们会尽快与你联系确认服务细节。';
+            alertBox.className = 'alert success';
+            
+            // 重置表单
+            bookingForm.reset();
+            
+            // 3秒后隐藏提示框
+            setTimeout(() => {
+                alertBox.style.display = 'none';
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
